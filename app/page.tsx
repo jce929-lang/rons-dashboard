@@ -8,10 +8,10 @@ import { SalesEditor } from "@/components/SalesEditor";
 import { ScheduleGantt } from "@/components/ScheduleGantt";
 import { MailboxPane } from "@/components/MailboxPane";
 import { RevenuePlan } from "@/components/RevenuePlan";
-import { LightweldGantt } from "@/components/LightweldGantt";
+import { DistributorSales } from "@/components/DistributorSales";
 
 const SLIDES = ["Weekly sales", "Revenue plan"] as const;
-const TR_SLIDES = ["Product dev", "LightWELD"] as const;
+const TR_SLIDES = ["Product dev", "Distributors"] as const;
 const MB_SLIDES = ["Indianapolis", "Cincinnati"] as const;
 const MB_LOCS = ["indy", "cincinnati"] as const;
 const TOGGLE_SPACE = 190; // px kept clear in each pane's header for the toggle
@@ -72,9 +72,9 @@ export default function Page() {
             <PaneToggle names={SLIDES} value={slide} onPick={setSlide} />
           </section>
 
-          {/* Bottom-left: schedules (product development / LightWELD booth) */}
+          {/* Bottom-left: product development schedule / distributor sales by week */}
           <section className="relative min-h-0">
-            {trSlide === 0 ? <ScheduleGantt reserveRight={TOGGLE_SPACE} /> : <LightweldGantt reserveRight={TOGGLE_SPACE} />}
+            {trSlide === 0 ? <ScheduleGantt reserveRight={TOGGLE_SPACE} /> : <DistributorSales reserveRight={TOGGLE_SPACE} />}
             <PaneToggle names={TR_SLIDES} value={trSlide} onPick={setTrSlide} />
           </section>
 
